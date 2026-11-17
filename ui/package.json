@@ -1,0 +1,27 @@
+{
+  "name": "ui",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "lint": "npm run lint --workspaces",
+    "test": "vitest run --passWithNoTests",
+    "dev": "npm run dev -w standalone",
+    "build": "npm run build:core && npm run build:standalone",
+    "build:core": "npm run build:lib -w @cerberus/core",
+    "build:standalone": "npm run build -w standalone",
+    "preview": "npm run preview -w standalone"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@testing-library/react": "^16.2.0",
+    "jsdom": "^26.0.0",
+    "prettier": "^3.5.3",
+    "vitest": "^3.0.7"
+  }
+}

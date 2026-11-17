@@ -1,0 +1,62 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main, "feat/*" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-go:
+    name: Go Backend (Lint, Test, Build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.5'
+          check-latest: true
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Go Test
+        run: go test -v ./...
+
+      - name: Go Build
+        run: go build -o bin/cerberus-server ./cmd/cerberus-server
+
+  frontend-react:
+    name: React Frontend (Lint, Format, Test, Build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read Node Version
+        id: nvm
+        run: echo "NODE_VERSION=$(cat .nvmrc)" >> $GITHUB_ENV
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install Dependencies
+        run: cd ui && npm ci
+
+      - name: Format Check
+        run: cd ui && npm run format:check
+
+      - name: ESLint
+        run: cd ui && npm run lint
+
+      - name: Test
+        run: cd ui && npm run test
+
+      - name: Build Core Package
+        run: cd ui && npm run build:core
+
+      - name: Build Standalone App
+        run: cd ui && npm run build:standalone

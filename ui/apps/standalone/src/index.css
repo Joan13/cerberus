@@ -1,0 +1,3 @@
+/* The standalone app draws everything from Obsidian Core (imported by the
+   `core` package). Only the brand webfonts are declared here. */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap");

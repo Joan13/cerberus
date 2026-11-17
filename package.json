@@ -1,0 +1,15 @@
+{
+  "name": "cerberus-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "npm test --prefix ui",
+    "build": "npm run build --prefix ui",
+    "build:core": "npm run build:core --prefix ui",
+    "build:standalone": "npm run build:standalone --prefix ui",
+    "dev": "npm run dev --prefix ui",
+    "preview": "npm run preview --prefix ui",
+    "format": "npm run format --prefix ui",
+    "lint": "npm run lint --prefix ui"
+  }
+}

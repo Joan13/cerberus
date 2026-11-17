@@ -1,0 +1,44 @@
+# Cerberus – camera configuration example
+#
+# Copy this file and fill in your real camera details.
+# Load it at startup with:   go run ./cmd/cerberus-server -config cameras.yaml
+#
+# All fields except `name` and `url` are optional:
+#   - protocol  auto-detected from URL scheme when omitted (rtsp→RTSP, http→MJPEG)
+#   - enabled   defaults to false when omitted (set to true to activate)
+#   - tags      free-form labels used by the UI for filtering
+#   - credentials.type  none | basic | digest | bearer | in_url
+#
+# Re-import at runtime via the UI (Settings → Import / Export) without restarting.
+
+- name: "Main Entrance"
+  url: "rtsp://192.168.1.100:554/stream1"
+  protocol: RTSP
+  enabled: true
+  tags: [entrance, exterior, building-a]
+  credentials:
+    type: basic
+    username: admin
+    password: "change-me"
+
+- name: "Lobby East"
+  url: "rtsp://192.168.1.101:554/live/ch00_0"
+  protocol: RTSP
+  enabled: true
+  tags: [lobby, indoor]
+  credentials:
+    type: digest
+    username: viewer
+    password: "change-me"
+
+- name: "Parking North (MJPEG cam)"
+  url: "http://192.168.1.110:8080/video"
+  protocol: MJPEG
+  enabled: true
+  tags: [parking, exterior]
+
+- name: "Server Room"
+  url: "rtsps://192.168.1.120:322/stream"
+  protocol: RTSPS
+  enabled: false
+  tags: [server-room, restricted]
